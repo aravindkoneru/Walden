@@ -1,4 +1,7 @@
 import pytest
+import toml
+
+from walden._config import _parse_walden_config
 
 from walden._errors import WaldenException
 from walden._data_classes import JournalConfiguration, WaldenConfiguration
@@ -59,3 +62,13 @@ def test_add_journal_to_config(base_walden_config, tmp_path):
     # alert raised on same path
     with pytest.raises(WaldenException):
         base_walden_config.add_journal("new_name", j_path)
+
+
+def test_reload_saved_journal(tmp_path):
+    config = WaldenConfiguration(tmp_path / "walden.conf", tmp_path / "journals", {})
+    path = config.default_journal_path / "travel"
+    config.add_journal("Travel", path)
+    config.save()
+
+    loaded = _parse_walden_config(toml.load(config.config_path)["walden"])
+    assert loaded.get_journal("Travel").path == path

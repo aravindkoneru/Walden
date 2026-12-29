@@ -44,7 +44,9 @@ def _parse_walden_config(config: dict) -> WaldenConfiguration:
     )
 
     journal_info = {
-        j_name: JournalConfiguration(j_name, Path(j_path))
+        j_name: JournalConfiguration(
+            j_name, Path(j_path["path"] if isinstance(j_path, dict) else j_path)
+        )
         for j_name, j_path in config["journals"].items()
     }
 

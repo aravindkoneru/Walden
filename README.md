@@ -1,30 +1,40 @@
-# Goal
+# Walden
 
-Develop a simple automated journaling system that removes the pain points of maintenance and
-organization, allowing the user to focus on writing. 
+Walden organizes journal entries as LaTeX files and compiles them into a PDF.
 
-# Install
+## Install
 
-Available via pip: `pip install walden`
+Install with `pip install walden`. Run `walden --help` to see the available options.
 
-# Usage
+## Write your first entry
 
-Walden will create a `journals/` folder in your home directory. This is where all your output and
-.tex files will be stored. The commands are:
+```sh
+walden --create Travel
+walden --list
+walden --today Travel
+walden --build Travel
+```
 
-| Flag                            | Description                         |
-|---------------------------------|-------------------------------------|
-| walden -h                       | show help dialog                    |
-| walden -delete <journal name>   | Delete an existing journal          |
-| walden -today  <journal name>   | New entry in specified journal      |
-| walden -list                    | List names of journals              |
-| walden -build  <journal name>   | Compile journal as .pdf             |
-| walden -view   <journal name>   | View journal as .pdf (OS dependent) |
+The first command creates the journal. On later days, run `walden --today Travel` again to create or reopen that day's entry. Save the file and close the editor before building the PDF.
 
+| Command | Short form | What it does |
+| --- | --- | --- |
+| `walden --create NAME` | `-c NAME` | Create a journal. Quote names containing spaces. |
+| `walden --list` | `-l` | List registered journal names. |
+| `walden --today NAME` | `-t NAME` | Open today's entry in your editor. |
+| `walden --build NAME` | `-b NAME` | Compile a journal with at least one entry. |
+| `walden --delete NAME` | `-d NAME` | Remove the journal directory and its contents without a confirmation prompt. Back it up first. |
 
-# TODO:
--  change path where journals are stored
--  allow journal import/export
--  plug-in system for things like weather/question of the day
+Use one command per invocation. The configuration file is `~/.config/walden/walden.conf`. By default, journal directories live under `~/journals/`, with names lowercased and spaces replaced by underscores.
 
+## Editor and PDF requirements
 
+- Set `EDITOR` to an editor executable available on your system. Walden defaults to `vim` and passes the entry path as a single argument. Use an executable name or path without extra flags.
+- Building requires `pdflatex` on your PATH. The example above writes `~/journals/travel/log.pdf`.
+- Open the PDF with your system's viewer. The current CLI lists `--view` in its help but does not implement it.
+
+## TODO
+
+- Change the default journal directory
+- Allow journal import and export
+- Add a plug-in system for features such as weather or a question of the day
